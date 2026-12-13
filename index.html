@@ -1,628 +1,605 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Milkyway Cafe in Rajgarh, Alwar, Rajasthan. Order food online, plan a birthday, or book a table." />
   <title>Milkyway Cafe | Rajgarh, Alwar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #fdf8f2;
-      --surface: #ffffff;
-      --surface-alt: #f4ebe1;
-      --primary: #4a2c18;
-      --primary-hover: #351e10;
-      --accent: #d97724;
-      --accent-soft: #fff0e2;
-      --text: #231710;
-      --muted: #6b584c;
-      --border: #e6d8ca;
-      --success: #1b7a43;
-      --radius: 16px;
-      --shadow: 0 10px 28px rgba(74, 44, 24, 0.08);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 5%;
-      background: rgba(253, 248, 242, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--primary);
-      font-family: 'Fraunces', serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .order-now-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(217, 119, 36, 0.3);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .order-now-btn:hover { background: #c26519; transform: translateY(-1px); }
-
-    .cart-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
-    .cart-count {
-      background: var(--accent);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    /* Hero */
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 48px 5% 36px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      line-height: 1.12;
-      color: var(--primary);
-      margin-bottom: 14px;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 22px;
-      max-width: 560px;
-    }
-    .delivery-banner {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .hero-showcase {
-      background: var(--surface);
-      border-radius: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f7f6f2;
+      color: #1f1f1f;
+      line-height: 1.5;
       padding: 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
     }
-    .hero-showcase img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      border-radius: 16px;
-      display: block;
-    }
-    .hero-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 4px 2px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Menu Section */
-    .menu-section {
-      max-width: 1200px;
+    .container {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 36px 5% 64px;
     }
-    .section-heading {
+    header {
       text-align: center;
-      margin-bottom: 26px;
-    }
-    .section-heading h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 2rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-    .section-heading p { color: var(--muted); }
-
-    .controls-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 28px;
-      align-items: center;
-    }
-    .search-input {
-      width: 100%;
-      max-width: 460px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Menu Grid */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 20px;
-    }
-    .dish-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-    .dish-img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      background: var(--surface-alt);
-    }
-    .dish-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-    .dish-cat {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-    .dish-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .dish-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-    .dish-price {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--success);
-      white-space: nowrap;
-    }
-    .dish-controls {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .variant-select, .note-input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .add-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .add-btn:hover { background: var(--primary-hover); }
-
-    /* Visit & Info */
-    .info-section {
-      background: var(--surface-alt);
-      padding: 48px 5%;
-      border-top: 1px solid var(--border);
-    }
-    .info-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .info-card {
-      background: var(--surface);
-      padding: 24px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-    .info-card h3 {
-      font-family: 'Fraunces', serif;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    /* Cart Drawer */
-    .cart-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 200;
-      display: none;
-      justify-content: flex-end;
-    }
-    .cart-overlay.open { display: flex; }
-    .cart-drawer {
-      width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      overflow-y: auto;
-    }
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .close-btn {
-      background: var(--surface-alt);
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-    .order-type-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 16px 0;
-      background: var(--surface-alt);
-      padding: 5px;
+      padding: 28px 16px;
+      background: #ffffff;
       border-radius: 12px;
-    }
-    .type-btn {
-      border: none;
-      padding: 10px;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      background: transparent;
-      color: var(--muted);
-    }
-    .type-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-    .cart-items {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border: 1px solid #e5e2dc;
       margin-bottom: 16px;
     }
-    .cart-item {
+    header .tagline {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #6b5e4c;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+      color: #1a2e22;
+    }
+    header p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    header .contact-line {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      background-color: #2a4c38;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background-color: #1f392a;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e5e2dc;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #1a2e22;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+    #menu-section {
+      display: none;
+    }
+    #menu-section.open {
+      display: block;
+    }
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cat-btn {
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid #2a4c38;
+      background: #ffffff;
+      color: #2a4c38;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: #2a4c38;
+      color: #ffffff;
+    }
+    .category-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2a4c38;
+      background: #f2f5f3;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 14px 0 6px;
+    }
+    .category-heading:first-child {
+      margin-top: 4px;
+    }
+    .menu-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 10px;
-      background: var(--bg);
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      padding: 10px 4px;
+      border-bottom: 1px solid #f0eee9;
+      gap: 12px;
+    }
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+    .item-info h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .item-price {
+      font-weight: 700;
+      color: #2a4c38;
+      margin-top: 2px;
+      font-size: 14px;
+    }
+    .btn-add {
+      background-color: #ffffff;
+      color: #2a4c38;
+      border: 1.5px solid #2a4c38;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-add:hover {
+      background-color: #2a4c38;
+      color: #ffffff;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0eee9;
+      font-size: 14px;
+      gap: 8px;
     }
     .qty-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 4px;
       cursor: pointer;
+      font-weight: bold;
     }
-    .customer-fields {
+    .totals {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+      font-size: 15px;
+    }
+    .totals div {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .totals .grand-total {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a2e22;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #ccc;
+    }
+    .option-group {
+      display: flex;
       gap: 10px;
       margin-bottom: 16px;
     }
-    .customer-fields input, .customer-fields textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .bill-box {
-      background: var(--surface-alt);
-      padding: 14px;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
-    .bill-row { display: flex; justify-content: space-between; }
-    .bill-total {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--primary);
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: 4px;
-    }
-    .checkout-btn {
-      width: 100%;
-      background: #25D366;
-      color: #fff;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
+    .option-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid #ccc;
+      background: #fff;
+      border-radius: 8px;
       cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
     }
-
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    .option-btn.active {
+      border-color: #2a4c38;
+      background-color: #eef5f0;
+      color: #2a4c38;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .upi-box {
+      background: #eef5f0;
+      border: 1px solid #c5dccb;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .hidden {
+      display: none;
+    }
+    .footer-info {
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+      padding: 14px 8px;
+      line-height: 1.7;
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span>☕ Milkyway Cafe</span>
-    </a>
-
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#menu">Menu</a>
-      <a href="#visit">Visit &amp; Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a href="#menu" class="order-now-btn" id="topOnlineOrderBtn">Online Order</a>
-      <button class="cart-button" type="button" id="openCartBtn">
-        <span>Cart</span>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">Good Food • Good Mood • Rajgarh</span>
-        <h1>Freshly Made Burgers, Pizzas, Momos &amp; Shakes.</h1>
-        <p>Order directly from Milkyway Cafe in Rajgarh. Choose home delivery or quick self-pickup right opposite Govt. PG College.</p>
-        <div class="delivery-banner">
-          <span>🛵 <strong>Delivery:</strong> ₹50 under ₹200 • <strong>FREE</strong> on ₹200+</span>
-          <span>🛍️ <strong>Self-Pickup:</strong> ₹0 Fee</span>
-        </div>
-        <div class="hero-actions">
-          <a class="order-now-btn" href="#menu">Start Online Order</a>
-          <a class="filter-btn" href="#visit">View Cafe Address</a>
-        </div>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="tagline">Good Food &bull; Good Mood</div>
+      <h1>Milkyway Cafe</h1>
+      <p>In front of Government College, Tehla Road, Rajgarh, Alwar, Rajasthan</p>
+      <div class="contact-line">
+        Call / WhatsApp: <strong>9929880840</strong>, <strong>7073751114</strong> &bull; Email: cafeemilkyway@gmail.com
       </div>
+      <button type="button" class="btn-primary" onclick="toggleMenu()">Menu</button>
+    </header>
 
-      <div class="hero-showcase">
-        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="Milkyway Cafe Pizza, Burger, and Beverages" />
-        <div class="hero-caption">
-          <span>📍 Opp. Govt. PG College, Rajgarh</span>
-          <span>📞 7073751114</span>
+    <!-- Menu Section -->
+    <section id="menu-section" class="card open">
+      <h2>Our Menu</h2>
+      <div class="category-tabs" id="category-tabs"></div>
+      <div id="menu-list"></div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart-section" class="card">
+      <h2>Your Cart</h2>
+      <div id="cart-items">
+        <p style="color:#777; font-size:14px;">Your cart is empty. Tap Add on any menu item above.</p>
+      </div>
+      <div id="cart-summary" class="totals hidden">
+        <div>
+          <span>Item Total</span>
+          <span id="subtotal-amount">₹0</span>
         </div>
+        <div>
+          <span>Delivery Charge <small id="delivery-note" style="color:#666;"></small></span>
+          <span id="delivery-amount">₹0</span>
+        </div>
+        <div class="grand-total">
+          <span>Total Payable</span>
+          <span id="total-amount">₹0</span>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; margin-top:12px;" onclick="scrollToCheckout()">Checkout</button>
       </div>
     </section>
 
-    <section class="menu-section" id="menu">
-      <div class="section-heading">
-        <h2>Milkyway Cafe Online Menu</h2>
-        <p>Customize your dish, add notes, and select Delivery or Self-Pickup in your cart.</p>
+    <!-- Checkout Section -->
+    <section id="checkout-section" class="card">
+      <h2>Checkout</h2>
+
+      <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;">Order Option</label>
+      <div class="option-group">
+        <button type="button" id="btn-pickup" class="option-btn active" onclick="setOrderType('pickup')">Self Pickup (₹0)</button>
+        <button type="button" id="btn-delivery" class="option-btn" onclick="setOrderType('delivery')">Delivery</button>
       </div>
 
-      <div class="controls-bar">
-        <input type="search" id="searchInput" class="search-input" placeholder="Search pizza, burger, momos, shake, chai..." />
-        <div class="filters" id="categoryFilters">
-          <button class="filter-btn active" data-cat="All">All Items</button>
-          <button class="filter-btn" data-cat="Appetizers & Burgers">Appetizers &amp; Burgers</button>
-          <button class="filter-btn" data-cat="Pizza">Pizza</button>
-          <button class="filter-btn" data-cat="Snacks & Chinese">Snacks &amp; Chinese</button>
-          <button class="filter-btn" data-cat="Momos & Sandwiches">Momos &amp; Sandwiches</button>
-          <button class="filter-btn" data-cat="Shakes & Juices">Shakes &amp; Juices</button>
-          <button class="filter-btn" data-cat="Drinks">Drinks &amp; MRP</button>
-        </div>
+      <div class="form-group">
+        <label for="cust-name">Your Name *</label>
+        <input type="text" id="cust-name" placeholder="Enter your name" required />
       </div>
 
-      <div class="menu-grid" id="menuGrid"></div>
+      <div class="form-group">
+        <label for="cust-phone">Phone / WhatsApp Number *</label>
+        <input type="tel" id="cust-phone" placeholder="Enter 10-digit mobile number" required />
+      </div>
+
+      <div id="address-group" class="form-group hidden">
+        <label for="cust-address">Delivery Address *</label>
+        <textarea id="cust-address" rows="2" placeholder="Enter full address in Rajgarh"></textarea>
+      </div>
+
+      <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;">Payment Option</label>
+      <div class="option-group">
+        <button type="button" id="btn-cod" class="option-btn active" onclick="setPaymentMethod('cod')">COD</button>
+        <button type="button" id="btn-online" class="option-btn" onclick="setPaymentMethod('online')">Online (UPI)</button>
+      </div>
+
+      <div id="upi-details" class="upi-box hidden">
+        <strong>UPI ID:</strong> <code>9929880840-2@ybl</code><br />
+        <small>Pay the total payable amount to this UPI ID and send payment screenshot on WhatsApp (9929880840).</small>
+      </div>
+
+      <button type="button" class="btn-primary" style="width:100%;" onclick="placeOrder()">Place Order</button>
     </section>
 
-    <section class="info-section" id="visit">
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>📍 Visit Milkyway Cafe</h3>
-          <p><strong>Address:</strong> Shop No. 09, Tahla Road, Govt. PG College Ke Samne, Rajgarh, Alwar, Rajasthan 301408</p>
-          <p style="margin-top:8px;"><strong>Phone / WhatsApp:</strong> <a href="tel:7073751114">7073751114</a></p>
-        </div>
-        <div class="info-card">
-          <h3>🛵 Delivery &amp; Pickup Policy</h3>
-          <p><strong>Home Delivery:</strong> Flat ₹50 delivery charge on orders below ₹200. Enjoy <strong>FREE delivery</strong> on orders of ₹200 and above.</p>
-          <p style="margin-top:8px;"><strong>Self-Pickup:</strong> ₹0 delivery fee—pay only for your food items when picking up at the cafe.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Cart Drawer -->
-  <div class="cart-overlay" id="cartOverlay">
-    <div class="cart-drawer">
-      <div class="cart-header">
-        <h3>Your Online Order</h3>
-        <button class="close-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
-      </div>
-
-      <div class="order-type-toggle">
-        <button type="button" class="type-btn active" id="deliveryModeBtn">🛵 Home Delivery</button>
-        <button type="button" class="type-btn" id="pickupModeBtn">🛍️ Self-Pickup (₹0 Fee)</button>
-      </div>
-
-      <div id="freeDeliveryHint" style="font-size:0.85rem; color:var(--accent); font-weight:600; margin-bottom:12px;"></div>
-
-      <div class="cart-items" id="cartItemsContainer"></div>
-
-      <div class="customer-fields">
-        <input type="text" id="custName" placeholder="Your Name *" required />
-        <input type="tel" id="custPhone" placeholder="Mobile Number *" required />
-        <textarea id="custAddress" rows="2" placeholder="Delivery Address in Rajgarh *"></textarea>
-      </div>
-
-      <div class="bill-box">
-        <div class="bill-row"><span>Items Subtotal</span><span id="subtotalText">₹0</span></div>
-        <div class="bill-row"><span id="feeLabel">Delivery Charge</span><span id="deliveryFeeText">₹0</span></div>
-        <div class="bill-row bill-total"><span>Total Payable</span><span id="totalText">₹0</span></div>
-      </div>
-
-      <button type="button" class="checkout-btn" id="placeOrderBtn">Place Order on WhatsApp</button>
+    <div class="footer-info">
+      <strong>Milkyway Cafe</strong><br />
+      In front of Government College, Tehla Road, Rajgarh, Alwar, Rajasthan<br />
+      WhatsApp / Call: 9929880840 (Orders), 7073751114 &bull; Email: cafeemilkyway@gmail.com<br />
+      UPI ID: 9929880840-2@ybl
     </div>
   </div>
 
   <script>
+    const CATEGORIES = [
+      "All",
+      "Appetizers",
+      "Pizza",
+      "Shake & Juice",
+      "Snacks & Chinese",
+      "Momos & Sandwiches",
+      "Drinks"
+    ];
+
     const MENU_ITEMS = [
-      // Appetizers & Burgers
-      { name: "French Fries", category: "Appetizers & Burgers", variants: [{ label: "Regular", price: 40 }], img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80" },
-      { name: "Peri Peri Fries", category: "Appetizers & Burgers", variants: [{ label: "Regular", price: 50 }], img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80" },
-      { name: "Patties", category: "Appetizers & Burgers", variants: [{ label: "Classic", price: 20 }], img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" },
-      { name: "Masala Patties", category: "Appetizers & Burgers", variants: [{ label: "Spiced", price: 30 }], img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" },
-      { name: "Burger", category: "Appetizers & Burgers", variants: [{ label: "Regular", price: 30 }], img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
-      { name: "Aloo Tikki Burger", category: "Appetizers & Burgers", variants: [{ label: "Regular", price: 40 }], img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" },
-      { name: "Paneer Burger", category: "Appetizers & Burgers", variants: [{ label: "Regular", price: 50 }], img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80" },
-      { name: "Cheese Paneer Burger", category: "Appetizers & Burgers", variants: [{ label: "Extra Cheese", price: 60 }], img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80" },
+      // Appetizers
+      { id: 1, category: "Appetizers", name: "French Fries", price: 40 },
+      { id: 2, category: "Appetizers", name: "Peri Peri Fries", price: 50 },
+      { id: 3, category: "Appetizers", name: "Masala Patties", price: 30 },
+      { id: 4, category: "Appetizers", name: "Patties", price: 20 },
+      { id: 5, category: "Appetizers", name: "Burger", price: 30 },
+      { id: 6, category: "Appetizers", name: "Aloo Tikki Burger", price: 40 },
+      { id: 7, category: "Appetizers", name: "Paneer Burger", price: 50 },
+      { id: 8, category: "Appetizers", name: "Cheese Paneer Burger", price: 60 },
 
       // Pizza
-      { name: "Pizza Margherita", category: "Pizza", variants: [{ label: "Regular", price: 130 }], img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
-      { name: "Classic Pizza", category: "Pizza", variants: [{ label: "Regular", price: 140 }], img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
-      { name: "Onion Capsicum Pizza", category: "Pizza", variants: [{ label: "Regular", price: 150 }], img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
-      { name: "Paneer Pizza", category: "Pizza", variants: [{ label: "Regular", price: 175 }], img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" },
-      { name: "Double Cheese Pizza", category: "Pizza", variants: [{ label: "Regular", price: 180 }], img: "https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=600&q=80" },
-      { name: "Double Cheese Paneer Pizza", category: "Pizza", variants: [{ label: "Regular", price: 210 }], img: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fi
+      { id: 9, category: "Pizza", name: "Pizza", price: 140 },
+      { id: 10, category: "Pizza", name: "Pizza Margarita", price: 130 },
+      { id: 11, category: "Pizza", name: "Paneer Pizza", price: 175 },
+      { id: 12, category: "Pizza", name: "Onion Capsicum Pizza", price: 150 },
+      { id: 13, category: "Pizza", name: "Double Cheese Pizza", price: 180 },
+      { id: 14, category: "Pizza", name: "Double Cheese Paneer Pizza", price: 210 },
+
+      // Shake & Juice
+      { id: 15, category: "Shake & Juice", name: "Banana Shake (Plain)", price: 60 },
+      { id: 16, category: "Shake & Juice", name: "Banana Shake (With Icecream)", price: 70 },
+      { id: 17, category: "Shake & Juice", name: "Papaya Shake (Plain)", price: 60 },
+      { id: 18, category: "Shake & Juice", name: "Papaya Shake (With Icecream)", price: 70 },
+      { id: 19, category: "Shake & Juice", name: "Mango Shake (Plain)", price: 60 },
+      { id: 20, category: "Shake & Juice", name: "Mango Shake (With Icecream)", price: 70 },
+      { id: 21, category: "Shake & Juice", name: "Orange Juice", price: 60 },
+      { id: 22, category: "Shake & Juice", name: "Strawberry Shake (Plain)", price: 60 },
+      { id: 23, category: "Shake & Juice", name: "Strawberry Shake (With Icecream)", price: 70 },
+      { id: 24, category: "Shake & Juice", name: "Pineapple Juice", price: 60 },
+
+      // Snacks & Chinese
+      { id: 25, category: "Snacks & Chinese", name: "Chilli Potato", price: 60 },
+      { id: 26, category: "Snacks & Chinese", name: "Chowmin", price: 40 },
+      { id: 27, category: "Snacks & Chinese", name: "Veg Cheese Maggi", price: 50 },
+      { id: 28, category: "Snacks & Chinese", name: "Singapore Chowmin", price: 60 },
+      { id: 29, category: "Snacks & Chinese", name: "Spring Roll", price: 40 },
+      { id: 30, category: "Snacks & Chinese", name: "Noodles", price: 40 },
+      { id: 31, category: "Snacks & Chinese", name: "Schezwan Noodles", price: 50 },
+      { id: 32, category: "Snacks & Chinese", name: "Paneer Chilli", price: 80 },
+      { id: 33, category: "Snacks & Chinese", name: "Veg Maggi", price: 40 },
+      { id: 34, category: "Snacks & Chinese", name: "Poha", price: 30 },
+      { id: 35, category: "Snacks & Chinese", name: "Honey Chilli Potato", price: 80 },
+
+      // Momos & Sandwiches
+      { id: 36, category: "Momos & Sandwiches", name: "Steam Momos (10 pcs)", price: 60 },
+      { id: 37, category: "Momos & Sandwiches", name: "Fried Momos (10 pcs)", price: 60 },
+      { id: 38, category: "Momos & Sandwiches", name: "Afghani Momos", price: 70 },
+      { id: 39, category: "Momos & Sandwiches", name: "Masala Gravy Momos", price: 120 },
+      { id: 40, category: "Momos & Sandwiches", name: "Sandwich", price: 30 },
+      { id: 41, category: "Momos & Sandwiches", name: "Cheese Sandwich", price: 45 },
+      { id: 42, category: "Momos & Sandwiches", name: "Paneer Sandwich", price: 60 },
+      { id: 43, category: "Momos & Sandwiches", name: "Masala Sandwich", price: 65 },
+
+      // Drinks
+      { id: 44, category: "Drinks", name: "Chai", price: 10 },
+      { id: 45, category: "Drinks", name: "Kulhad Chai", price: 15 },
+      { id: 46, category: "Drinks", name: "Coffee", price: 45 },
+      { id: 47, category: "Drinks", name: "Cold Coffee", price: 60 },
+      { id: 48, category: "Drinks", name: "Cold Coffee With Ice Cream", price: 70 },
+      { id: 49, category: "Drinks", name: "Lassi", price: 50 },
+      { id: 50, category: "Drinks", name: "Kulhad Lassi", price: 60 }
+    ];
+
+    const UPI_ID = "9929880840-2@ybl";
+    const WHATSAPP_NUMBER = "919929880840"; // Main order receiving WhatsApp number
+    const FREE_DELIVERY_MIN = 200;
+    const DELIVERY_FEE = 50;
+
+    let activeCategory = "All";
+    let cart = {};
+    let orderType = "pickup";
+    let paymentMethod = "cod";
+
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById("category-tabs");
+      tabsEl.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="cat-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const menuList = document.getElementById("menu-list");
+      const catsToShow = activeCategory === "All" ? CATEGORIES.slice(1) : [activeCategory];
+
+      menuList.innerHTML = catsToShow.map(cat => {
+        const items = MENU_ITEMS.filter(item => item.category === cat);
+        const rows = items.map(item => `
+          <div class="menu-item">
+            <div class="item-info">
+              <h3>${item.name}</h3>
+              <div class="item-price">₹${item.price}</div>
+            </div>
+            <button type="button" class="btn-add" onclick="addToCart(${item.id})">Add</button>
+          </div>
+        `).join("");
+
+        return `
+          <div class="category-heading">${cat}</div>
+          ${rows}
+        `;
+      }).join("");
+    }
+
+    function toggleMenu() {
+      const menuSection = document.getElementById("menu-section");
+      menuSection.classList.toggle("open");
+      if (menuSection.classList.contains("open")) {
+        menuSection.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+      updateCartUI();
+    }
+
+    function getSubtotal() {
+      let subtotal = 0;
+      for (const id in cart) {
+        const item = MENU_ITEMS.find(m => m.id == id);
+        if (item) subtotal += item.price * cart[id];
+      }
+      return subtotal;
+    }
+
+    function getDeliveryCharge(subtotal) {
+      if (orderType === "pickup" || subtotal === 0) return 0;
+      return subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+    }
+
+    function updateCartUI() {
+      const cartItemsDiv = document.getElementById("cart-items");
+      const cartSummaryDiv = document.getElementById("cart-summary");
+      const ids = Object.keys(cart);
+
+      if (ids.length === 0) {
+        cartItemsDiv.innerHTML = '<p style="color:#777; font-size:14px;">Your cart is empty. Tap Add on any menu item above.</p>';
+        cartSummaryDiv.classList.add("hidden");
+        return;
+      }
+
+      cartItemsDiv.innerHTML = ids.map(id => {
+        const item = MENU_ITEMS.find(m => m.id == id);
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong><br />
+              <small style="color:#666;">₹${item.price} x ${cart[id]}</small>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
+              <span>${cart[id]}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+              <strong style="min-width:55px; text-align:right;">₹${item.price * cart[id]}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const subtotal = getSubtotal();
+      const delivery = getDeliveryCharge(subtotal);
+      const total = subtotal + delivery;
+
+      document.getElementById("subtotal-amount").textContent = "₹" + subtotal;
+      document.getElementById("delivery-amount").textContent = "₹" + delivery;
+      document.getElementById("total-amount").textContent = "₹" + total;
+
+      const note = document.getElementById("delivery-note");
+      if (orderType === "pickup") {
+        note.textContent = "(Self Pickup)";
+      } else if (subtotal >= FREE_DELIVERY_MIN) {
+        note.textContent = "(Free above ₹200)";
+      } else {
+        note.textContent = "(₹50 below ₹200)";
+      }
+
+      cartSummaryDiv.classList.remove("hidden");
+    }
+
+    function scrollToCheckout() {
+      document.getElementById("checkout-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      document.getElementById("btn-pickup").classList.toggle("active", type === "pickup");
+      document.getElementById("btn-delivery").classList.toggle("active", type === "delivery");
+      document.getElementById("address-group").classList.toggle("hidden", type === "pickup");
+      updateCartUI();
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method;
+      document.getElementById("btn-cod").classList.toggle("active", method === "cod");
+      document.getElementById("btn-online").classList.toggle("active", method === "online");
+      document.getElementById("upi-details").classList.toggle("hidden", method === "cod");
+    }
+
+    function placeOrder() {
+      const ids = Object.keys(cart);
+      if (ids.length === 0) {
+        alert("Please add at least one item to your cart first.");
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+
+      if (!name || !phone) {
+        alert("Please enter your name and phone number.");
+        return;
+      }
+      if (orderType === "delivery" && !address) {
+        alert("Please enter your delivery address.");
+        return;
+      }
+
+      const subtotal = getSubtotal();
+      const delivery = getDeliveryCharge(subtotal);
+      const total = subtotal + delivery;
+
+      const orderLines = ids.map(id => {
+        const item = MENU_ITEMS.find(m => m.id == id);
+        return `- ${item.name} x ${cart[id]} = ₹${item.price * cart[id]}`;
+      }).join("\n");
+
+      const message =
+        `*New Order - Milkyway Cafe*\n\n` +
+        `*Name:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Order Type:* ${orderType === "
