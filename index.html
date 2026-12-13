@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Milkyway Cafe in Rajgarh, Alwar, Rajasthan. Order food, plan a birthday, or book a cake." />
+    <title>Milkyway Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Milkyway Cafe home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M13 10h14v11c0 5.5-3 10-7 10s-7-4.5-7-10V10Z"/><path d="M27 14h3.5c3.5 0 3.5 8 0 8H27"/><path d="M10 33h20"/></svg>
+        </span>
+        <span>Milkyway Cafe</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="#menu">Menu</a>
+        <a href="#book">Birthday bookings</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <button class="cart-button" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span>Cart</span>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Your neighborhood cafe</p>
+          <h1>Coffee for slow <em>mornings.</em></h1>
+          <p class="hero-text">Freshly roasted coffee, buttery pastries, and a little room to pause.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#menu">Explore the menu <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#story">Our story</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A cozy cup of cafe latte">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="sun"></div>
+          <div class="cup-wrap">
+            <div class="cup-saucer"></div>
+            <div class="cup">
+              <div class="coffee"></div>
+              <div class="latte-art"><span></span><span></span><span></span></div>
+            </div>
+            <div class="cup-shadow"></div>
+          </div>
+          <div class="coffee-bean bean-one"></div>
+          <div class="coffee-bean bean-two"></div>
+          <div class="coffee-bean bean-three"></div>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Made fresh daily</p>
+            <h2>Today's favorites</h2>
+            <p class="menu-note">Menu items and prices shown are temporary examples until we can verify your Google menu.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter menu">
+            <button class="filter active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="coffee">Coffee</button>
+            <button class="filter" type="button" data-filter="bakes">Bakes</button>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-category="coffee">
+            <div class="product-image latte-image">
+              <span class="product-tag">Bestseller</span>
+            </div>
+            <div class="product-info">
+              <div>
+                <h3>Honey oat latte</h3>
+                <p>Espresso, oat milk, wildflower honey</p>
+              </div>
+              <button class="add-button" type="button" data-name="Honey oat latte" data-price="6.50" aria-label="Add Honey oat latte to cart" disabled>+</button>
+            </div>
+            <div class="price">$6.50</div>
+          </article>
+
+          <article class="product-card" data-category="bakes">
+            <div class="product-image croissant-image"></div>
+            <div class="product-info">
+              <div>
+                <h3>Butter croissant</h3>
+                <p>Flaky, golden, baked this morning</p>
+              </div>
+              <button class="add-button" type="button" data-name="Butter croissant" data-price="4.75" aria-label="Add Butter croissant to cart" disabled>+</button>
+            </div>
+            <div class="price">$4.75</div>
+          </article>
+
+          <article class="product-card" data-category="coffee">
+            <div class="product-image matcha-image"></div>
+            <div class="product-info">
+              <div>
+                <h3>Ceremonial matcha</h3>
+                <p>Stone-ground matcha, milk, vanilla</p>
+              </div>
+              <button class="add-button" type="button" data-name="Ceremonial matcha" data-price="7.00" aria-label="Add Ceremonial matcha to cart" disabled>+</button>
+            </div>
+            <div class="price">$7.00</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image" role="img" aria-label="Friends enjoying coffee together"></div>
+        <div class="story-copy">
+          <p class="eyebrow"><span></span> A slower kind of cafe</p>
+          <h2>Good coffee. Better company.</h2>
+          <p>We started Milkyway with one simple belief: the best moments happen when you are not rushing. Come for a cup, stay for the feeling.</p>
+          <a class="text-link" href="#visit">Meet us here <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="booking-section" id="book">
+        <div class="booking-intro">
+          <p class="eyebrow"><span></span> Make it a celebration</p>
+          <h2>Birthday plans, made special.</h2>
+          <p>Request the cafe floor for your party, or tell us what kind of cake you have in mind.</p>
+        </div>
+        <div class="booking-grid">
+          <form class="booking-card" id="floor-booking-form">
+            <p class="booking-kicker">01 / The space</p>
+            <h3>Book the cafe floor</h3>
+            <p class="booking-description">Send a birthday-party request. We’ll confirm availability and details with you.</p>
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required /></label>
+            <div class="form-row">
+              <label>Party date<input name="date" type="date" required /></label>
+              <label>Preferred time<input name="time" type="time" required /></label>
+            </div>
+            <label>Number of guests<input name="guests" type="number" min="1" max="200" required /></label>
+            <label>Anything else we should know?<textarea name="notes" rows="3" placeholder="Decor, seating, or special requests"></textarea></label>
+            <button class="booking-submit" type="submit">Request a party booking</button>
+            <p class="booking-message" role="status"></p>
+          </form>
+
+          <form class="booking-card" id="cake-booking-form">
+            <p class="booking-kicker">02 / The cake</p>
+            <h3>Book a birthday cake</h3>
+            <p class="booking-description">Describe the cake you want and when you need it. We’ll follow up to confirm.</p>
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required /></label>
+            <div class="form-row">
+              <label>Needed on<input name="date" type="date" required /></label>
+              <label>Pickup or delivery
+                <select name="fulfillment" required>
+                  <option value="Self pickup">Self pickup</option>
+                  <option value="Delivery">Delivery</option>
+                </select>
+              </label>
+            </div>
+            <label class="cake-address hidden">Delivery address<textarea name="address" autocomplete="street-address" rows="2"></textarea></label>
+            <label>What kind of cake would you like?<textarea name="cakeDetails" rows="4" placeholder="Flavor, size, design, message on cake, or any other details" required></textarea></label>
+            <button class="booking-submit" type="submit">Request a cake</button>
+            <p class="booking-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="visit-section" id="visit">
+        <p class="eyebrow"><span></span> Come say hello</p>
+        <h2>Find your way to us</h2>
+        <div class="visit-details">
+          <div><strong>Find us</strong><span>Rajgarh, Alwar<br />Rajasthan, India</span><a class="map-link" href="https://maps.app.goo.gl/uEb42vtBsoSX7bYV6" target="_blank" rel="noopener">Open cafe profile in Maps ↗</a></div>
+          <div><strong>Order payments</strong><span>UPI: 9929880840-2@ybl<br />Cash on delivery available</span></div>
+          <div><strong>Call or WhatsApp</strong><span><a href="tel:+917073751114">7073751114</a><br /><a href="tel:+919929880840">9929880840</a></span></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-drawer" aria-hidden="true">
+      <div class="cart-backdrop"></div>
+      <aside class="cart-panel" aria-label="Shopping cart">
+        <div class="cart-header">
+          <h2>Your order</h2>
+          <button class="cart-close" type="button" aria-label="Close cart">×</button>
+        </div>
+        <div class="cart-items"></div>
+        <div class="cart-footer">
+          <div><span>Subtotal</span><strong class="subtotal">₹0.00</strong></div>
+          <button class="checkout-button" type="button" disabled>Checkout</button>
+        </div>
+        <form class="checkout-form" aria-label="Checkout form">
+          <div class="checkout-heading">
+            <button class="back-to-cart" type="button" aria-label="Back to cart">←</button>
+            <h3>Checkout</h3>
+          </div>
+          <label>
+            Full name
+            <input name="name" type="text" autocomplete="name" required />
+          </label>
+          <label>
+            Phone number
+            <input name="phone" type="tel" autocomplete="tel" required />
+          </label>
+          <fieldset>
+            <legend>How would you like your order?</legend>
+            <label class="payment-option">
+              <input type="radio" name="fulfillment" value="Self pickup" checked />
+              <span><strong>Self pickup</strong><small>No delivery fee</small></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="fulfillment" value="Delivery" />
+              <span><strong>Delivery</strong><small>₹50 under ₹200; free on orders of ₹200 or more</small></span>
+            </label>
+          </fieldset>
+          <label class="delivery-address hidden">
+            Delivery address
+            <textarea name="address" autocomplete="street-address" rows="3"></textarea>
+          </label>
+          <fieldset>
+            <legend>Payment method</legend>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="UPI" checked />
+              <span><strong>Pay online with UPI</strong><small>Use your UPI app</small></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Cash on delivery" />
+              <span><strong>Cash on delivery</strong><small>Pay when your order arrives</small></span>
+            </label>
+          </fieldset>
+          <div class="upi-fields">
+            <p>Pay <strong class="upi-total">₹0.00</strong> to <strong>9929880840-2@ybl</strong> in your UPI app.</p>
+            <a class="upi-pay-link" href="#" target="_blank" rel="noopener">Open UPI app to pay</a>
+          </div>
+          <div class="checkout-total">
+            <div><span>Delivery fee</span><strong class="delivery-fee">₹0.00</strong></div>
+            <div><span>Total</span><strong class="checkout-subtotal">₹0.00</strong></div>
+          </div>
+          <button class="place-order-button" type="submit">Send order via WhatsApp</button>
+          <p class="order-message" role="status">Your WhatsApp message will be prepared; you’ll review and send it in WhatsApp.</p>
+        </form>
+      </aside>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
